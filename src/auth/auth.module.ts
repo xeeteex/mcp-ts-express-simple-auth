@@ -7,9 +7,10 @@ import { JWT_SECRET } from 'src/config/env-var';
 import { PassportModule } from '@nestjs/passport';
 import { PassportAuthenticationController } from './passport-auth.controller';
 import { LocalStrategy } from './strategies/local.strategy';
+import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
-  providers: [AuthService,LocalStrategy],
+  providers: [AuthService,LocalStrategy,JwtStrategy],
   controllers: [AuthController, PassportAuthenticationController],
   imports: [UsersModule,
     JwtModule.register({

@@ -1,8 +1,8 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, Get, UseGuards,Request, NotImplementedException, Req} from '@nestjs/common';
+import { Controller, HttpCode, HttpStatus, Post, Get, UseGuards,Request} from '@nestjs/common';
 import { PassportLocalGuard } from './strategies/passport-local.guard';
-
+import { PassportJwtGuard } from './strategies/passport-jwt.guard';
 import { AuthService } from './auth.service';
-import { AuthGuard } from './guards/auth.guard';
+
 
 @Controller('auth-v2')
 export class PassportAuthenticationController{
@@ -15,8 +15,8 @@ export class PassportAuthenticationController{
     return this.authService.signIn(request.user);
   }
 
-  @UseGuards(AuthGuard)
   @Get('me')
+  @UseGuards(PassportJwtGuard)
   getUserInfo(@Request() request) {
     return request.user;
   }
